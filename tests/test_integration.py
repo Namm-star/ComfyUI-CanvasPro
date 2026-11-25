@@ -435,6 +435,43 @@ class Integration(unittest.TestCase):
         self.assertEqual(result['ui']['canvaspro_query'][0]['progress'],0)
         self.assertEqual(json.loads(result['result'][1])['counts'],{'processing':1})
 
+    def test_native_sunburst_sync_text_and_ordered_sixteen_reference_edits(self):
+        model='gpt-image-2.5-sunburst(原生高质量支持真4K)'
+        refs={f'image_{i}':torch.full((1,4,4,3),i/16) for i in range(1,17)}
+        with patch.object(nodes,'runtime',return_value=(self.store,self.client)),patch.object(nodes,'interrupt'),patch.object(nodes,'progress',return_value=lambda n,t:None):
+            for number in (0,1,2,16):
+                selected={k:v for i,(k,v) in enumerate(refs.items()) if i<number}
+                out=nodes.ImageGenerate().execute(model,'native sunburst',width=3840,height=2160,reference_count=16,seed=number,**selected)['result']
+                self.assertTrue(torch.is_tensor(out[0][0]),out[1]);path,body=self.service.posts[-1]
+                self.assertEqual(path,'/v1/images/'+('edits' if number else 'generations'))
+                self.assertEqual(body['model'],model);self.assertEqual(body['size'],'3840x2160');self.assertNotIn('quality',body);self.assertNotIn('output_format',body)
+                if number:
+                    self.assertEqual(len(body['uploads']),number)
+                    self.assertEqual(body['uploads'],[nodes.encode_images(v)[0] for v in selected.values()])
+                    self.assertEqual(body['upload_fields'],['image' if number==1 else 'image[]']*number)
+                with patch('canvaspro.client.requests.post',side_effect=AssertionError('no replay')):
+                    again=nodes.ImageGenerate().execute(model,'native sunburst',width=3840,height=2160,reference_count=16,seed=number,**selected)['result'];self.assertEqual(again[2],out[2])
+        self.assertEqual(len(self.service.posts),4);self.assertEqual(self.service.gets,[])
+        self.assertNotIn(model,nodes.async_models())
+
+    def test_native_sunburst_locked_quality_and_dimensions_preflight(self):
+        model='gpt-image-2.5-sunburst(原生高质量支持真4K)'
+        for opts in [dict(quality='auto'),dict(quality='high'),dict(reference_urls='https://example.com/ref.png'),dict(size_mode='auto'),dict(width=4096,height=4096),dict(reference_count=16,image_1=torch.zeros(17,4,4,3))]:
+            with self.assertRaises(ValueError):nodes.PromptTask().execute(model,'p',**opts)
+        for size in ['1024x1024','2048x2048','3840x2160','2160x3840']:
+            path,body,uploads=build_request(model,'p',size=size);self.assertEqual(path,'/v1/images/generations');self.assertEqual(body,{'model':model,'prompt':'p','size':size,'n':1})
+        self.assertEqual(build_request('gpt-image-2.5-sunburst','p',size='1024x1024')[0],'/kr/gpt/v1/images/generations')
+        self.assertEqual(self.service.posts,[])
+
+    def test_native_sunburst_timeout_is_unknown_and_never_auto_retries(self):
+        import requests
+        model='gpt-image-2.5-sunburst(原生高质量支持真4K)'
+        task=nodes.PromptTask().execute(model,'timeout')[0]
+        with patch.object(nodes,'runtime',return_value=(self.store,self.client)),patch.object(nodes,'interrupt'),patch.object(nodes,'progress',return_value=lambda n,t:None),patch('canvaspro.client.requests.post',side_effect=requests.Timeout) as post:
+            first=nodes.BatchExecute().execute(task,'native-timeout',wait_seconds=0)['result']
+            again=nodes.BatchExecute().execute(task,'native-timeout',wait_seconds=0)['result']
+        self.assertEqual(post.call_count,1);self.assertIn('sync_submit_timeout_outcome_unknown_no_retry',first[1]);self.assertEqual(first[2],again[2])
+
     def test_submit_report_distinguishes_new_acknowledgement_from_fixed_restore(self):
         with patch.object(nodes,'runtime',return_value=(self.store,self.client)),patch.object(nodes,'interrupt'),patch.object(nodes,'progress',return_value=lambda n,t:None):
             new=nodes.AsyncSubmit().execute('gpt-image-2','ack',seed=1)['result']
@@ -712,21 +749,21 @@ class Integration(unittest.TestCase):
 
     def test_sync_all_models_file_edit_resume_and_mixed(self):
         from canvaspro.protocol import SYNC
-        self.assertEqual(len(MODELS),59)
+        self.assertEqual(len(MODELS),60)
         items=[]
         for model in SYNC:
-            items.extend(nodes.PromptTask().execute(model,"sync b64",quality="high",width=1280,height=720)[0])
+            items.extend(nodes.PromptTask().execute(model,"sync b64",quality="high" if SYNC[model]["qualities"] else "",width=1280,height=720)[0])
             items.extend(nodes.PromptTask().execute(model,"sync-url",image_1=torch.zeros(1,12,16,3),image_2=torch.ones(1,8,10,3))[0])
         items.extend(nodes.PromptTask().execute("T香蕉2.1","async banana")[0])
         with patch.object(nodes,"runtime",return_value=(self.store,self.client)),patch.object(nodes,"interrupt"),patch.object(nodes,"progress",return_value=lambda n,t:None):
             result=nodes.BatchExecute().execute(items,"sync-mixed",wait_seconds=5,concurrency=4)["result"]
-            self.assertEqual(len(result[0]),27)
+            self.assertEqual(len(result[0]),len(items))
             self.assertEqual(result[0][0].shape[1:3],(32,24))
             persisted=Store(self.root)
             with patch.object(nodes,"runtime",return_value=(persisted,self.client)):
                 again=nodes.BatchExecute().execute(items,"sync-mixed",wait_seconds=5)["result"]
-            self.assertEqual(len(again[0]),27)
-        self.assertEqual(len(self.service.posts),27)
+            self.assertEqual(len(again[0]),len(items))
+        self.assertEqual(len(self.service.posts),len(items))
         self.assertTrue(all('/kr/gemini/' in u for u in self.service.gets))
         for path,body in self.service.posts:
             if path=='/v1/images/edits': self.assertEqual(body['upload_fields'],['image[]','image[]'])

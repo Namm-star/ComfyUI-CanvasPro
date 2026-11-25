@@ -567,6 +567,10 @@ export const IMAGE_MODELS = {
       "references": 16,
       "auto": true,
       "max_file_bytes_exclusive": 52428800
+    },
+    "gpt-image-2.5-sunburst(原生高质量支持真4K)": {
+      "qualities": [],
+      "references": 16
     }
   },
   "kr25": {

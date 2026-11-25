@@ -1,0 +1,23 @@
+{
+  "1": {
+    "class_type": "CanvasProImageGenerate",
+    "inputs": {
+      "model": "gpt-image-2.5-sunburst(原生高质量支持真4K)",
+      "prompt": "red ceramic cup in natural light",
+      "width": 3840,
+      "height": 2160,
+      "count": 1,
+      "seed": 0
+    }
+  },
+  "2": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "filename_prefix": "CanvasPro-Sunburst-Native"
+    }
+  }
+}

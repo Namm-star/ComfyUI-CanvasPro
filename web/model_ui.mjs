@@ -17,7 +17,7 @@ export function modelPolicy(model, mode = "pixels") {
             ...((sync?.auto || kr25 || (!sync && !aistars && !banana && !hc)) ? ["size_mode"] : []),
             ...(!aistars && (hc || ((sync || kr25) && mode !== "auto") || (!banana && mode === "pixels")) ? ["pixel_size", "width", "height"] : []),
             ...(aistars || banana || (!kr25 && !sync && !hc && mode === "ratio") ? ["aspect_ratio", "image_size"] : []),
-            ...(aistars ? ["reference_urls"] : sync ? ["quality"] : !banana ? ["quality", "reference_urls"] : []),
+            ...(aistars ? ["reference_urls"] : sync ? (sync.qualities.length ? ["quality"] : []) : !banana ? ["quality", "reference_urls"] : []),
         ]),
         qualities: native ? ["",...native.qualities] : kr25 ? ["",...kr25.qualities] : sync ? ["", ...sync.qualities] : ["", "auto", "low", "medium", "high", ...(hc && model !== "s-gpt-image-2" ? ["xhigh", "max"] : [])],
     };
@@ -28,7 +28,8 @@ const widget = (node, name) => node.widgets?.find(w => w.name === name);
 
 export function syncModelUI(node, notify = () => {}, restoring = false) {
     const model = widget(node, "model").value;
-    const policy = modelPolicy(model, widget(node, "size_mode")?.value);
+    const pixelsOnly=IMAGE_MODELS.sync[model] && !IMAGE_MODELS.sync[model].auto;
+    const policy = modelPolicy(model, pixelsOnly ? 'pixels' : widget(node, "size_mode")?.value);
     // Linked models can be computed upstream. Keep their parameter choices
     // available until backend validation resolves the actual model.
     if (node.inputs?.some(i => i.name === "model_input" && i.link != null)) {
@@ -41,12 +42,17 @@ export function syncModelUI(node, notify = () => {}, restoring = false) {
     // New task nodes use numeric dimensions. Hide the compatibility field at
     // the base policy level, so later model/UI refreshes cannot reveal it.
     if (widget(node, "width") && widget(node, "height")) policy.visible.delete("pixel_size");
+    if (!restoring && IMAGE_MODELS.sync[model] && widget(node,"reference_urls")?.value?.trim()) {
+        notify("此同步型号仅支持本地IMAGE参考图，请先清空reference_urls，再切换模型；原内容已保留。");
+        return false;
+    }
     if (!restoring && model.startsWith("T香蕉") && widget(node, "reference_urls")?.value?.trim()) {
         notify("香蕉不支持 URL 参考图，请先清空 reference_urls，再切换模型；原内容已保留。");
         return false;
     }
     const sizeMode=widget(node,"size_mode");
     if(sizeMode) {const constrained=IMAGE_MODELS.kr25[model] || IMAGE_MODELS.sync[model]?.auto;sizeMode.options.values=constrained?["pixels","auto"]:["pixels","ratio","auto"];if(constrained && sizeMode.value==="ratio")sizeMode.value="pixels";}
+    if(sizeMode && pixelsOnly){sizeMode.options.values=['pixels'];sizeMode.value='pixels';}
     const countWidget = widget(node, "reference_count");
     const count = Math.max(0, Math.min(policy.max, Math.round(Number(countWidget.value) || 2)));
     const removed = (node.inputs || []).filter(input => {

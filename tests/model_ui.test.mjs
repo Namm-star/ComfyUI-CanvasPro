@@ -140,3 +140,13 @@ test('new Xhigh and Max models expose nine references with ratio and resolution 
   const p=modelPolicy(model);assert.equal(p.max,9);assert.deepEqual(p.resolutions,['1K','2K','4K']);assert.ok(p.visible.has('aspect_ratio'));assert.ok(!p.visible.has('quality'));
  }
 });
+
+
+test('native Sunburst fixes pixel mode and hides locked quality and URL inputs',async()=>{
+ const {modelPolicy,syncModelUI}=await import('../web/model_ui.mjs');
+ const model='gpt-image-2.5-sunburst(原生高质量支持真4K)',p=modelPolicy(model);
+ assert.equal(p.max,16);for(const name of ['quality','reference_urls','aspect_ratio','image_size'])assert.ok(!p.visible.has(name));
+ const n=fixture();n.widgets.find(w=>w.name==='model').value=model;n.widgets.find(w=>w.name==='size_mode').value='auto';
+ syncModelUI(n,()=>{},true);assert.equal(n.widgets.find(w=>w.name==='size_mode').value,'pixels');assert.equal(n.widgets.find(w=>w.name==='quality').hidden,true);
+ n.widgets.find(w=>w.name==='reference_urls').value='https://example.com/reference.png';assert.equal(syncModelUI(n,()=>{}),false);
+});

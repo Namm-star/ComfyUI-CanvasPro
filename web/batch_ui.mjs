@@ -47,7 +47,7 @@ export function syncTaskAdvanced(node) {
         const w=find(node,name);
         if (w) { w.options.min=(externalModel || model.startsWith("s-") || IMAGE_MODELS.hc_native[model])?1:16; w.options.max=(externalModel || model.startsWith("s-") || IMAGE_MODELS.hc_native[model])?32768:3840; w.options.step=(externalModel || model.startsWith("s-") || IMAGE_MODELS.hc_native[model])?10:160; }
     }
-    visibility(node,["quality"],advanced && (externalModel || (!aistars && !model.startsWith("T香蕉"))));
+    visibility(node,["quality"],advanced && (externalModel || (!aistars && !model.startsWith("T香蕉") && (!IMAGE_MODELS.sync[model] || IMAGE_MODELS.sync[model].qualities.length>0))));
     visibility(node,["reference_urls"],aistars || (advanced && (externalModel || (!IMAGE_MODELS.sync[model] && !model.startsWith("T香蕉")))));
     const native=IMAGE_MODELS.hc_native[model];
     visibility(node,['background','output_format'],Boolean(native));

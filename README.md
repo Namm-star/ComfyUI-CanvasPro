@@ -1,4 +1,4 @@
-# ComfyUI CanvasPro 0.16.1
+# ComfyUI CanvasPro 0.16.2
 
 推荐使用新增的 **简洁生图 → 保存图像** 模式：一个节点完成文生图、多图编辑及1–8张并发出图，继续使用CanvasPro API。原批量模式及结果恢复节点保持兼容。
 
@@ -265,3 +265,10 @@ submission_receipt.reference_uploads按参考图记录attempts、history、http_
 新增双语示例：即梦2.6高档生图-Jimeng-2.6-Tiers.json，已连接图片保存和report/tasks_json。使用自己的Key，参考图可选，接口受理不等于生成成功。
 HC原3款、HC扩展2款、Token/SVIP8款的查询可返回progress整数0–100：0保留，字符串、浮点、布尔、越界或缺失时省略，不推测进度。终态合法进度归一为100，仍以status判断成功/失败；失败100也不能作为成功或退款判断。report与tasks_json包含progress及脱敏error_message；单个有进度任务在查询标题显示上游百分比，多任务不计算虚假平均进度。仅提取失败消息，不输出原始正文，过滤密钥、Bearer凭据和网址。旧记录无进度时保持缺省，不补造历史数据。
 原异步单轮查询、增量输出、缓存清理和不自动重提收费请求的行为保留。模型价格由平台计算，本插件不硬编码新固定价格。所有验证使用本地模拟服务，不执行付费生成。
+
+
+## 2026-11-25 模型更新（0.16.2）
+依据https://api.canvasproai.com/docs，版本20261125-suanli-sunburst-image-v3。新增完整型号gpt-image-2.5-sunburst(原生高质量支持真4K)，图片模型共60款。同期文档原有25款即梦比例、清晰度与参考上限逐项核对一致。
+本型号使用/v1/images/generations和/v1/images/edits同步返回图片Base64，不是无括号KR Sunburst，不提供上游任务号和异步百分比。固定质量，不发送quality、output_format、mask或其他未开放字段。编辑支持1–16张本地PNG/JPEG/WebP，按原顺序上传image/image[]；不支持URL或Base64字符串编辑。使用像素宽高，16倍数、长边≤3840、比例≤3、总像素655360–8294400；4K示例3840x2160或2160x3840，不能4096x4096。
+UI隐藏质量、比例和URL参数，固定像素模式，修复切换自auto模式时的残留值。新增双语示例Sunburst原生高质量-Native-High-Quality.json与sunburst-native-api.json，日志已连接。count保持独立请求数，每次n=1；请使用简洁生图/批量执行，异步提交不列出本型号。
+“原生真4K”是上游线路标称，非对内部生成/超分算法的独立证明。同步超时或断线可能已受理，不自动重发；先核对本人使用日志及结果备份收据。备份收据不代表上游异步任务，插件不伪造轮询。本轮不硬编码售价，不进行付费验证。
