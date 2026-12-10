@@ -1,0 +1,417 @@
+{
+  "date": "2026-12-10",
+  "url": "https://api.canvasproai.com/docs",
+  "document_version": "20261210-aistars-phase3-v1",
+  "document_text_sha256": "07d3e33d0a83446acb997d3b8717efca7af1be62dfce0ced691d219be2da0b5c",
+  "aistars": {
+    "即梦-55-gpt-image-2": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-55-gpt-image-2.5-flare": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-55-gpt-image-2.5-sunburst": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-55-gpt-image-2.6-flare-High": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-55-gpt-image-2.6-sunburst-High": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-66-gpt-image-2.5-flare": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-66-gpt-image-2.5-sunburst": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-66-gpt-image-2.6-flare-Xhigh": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-66-gpt-image-2.6-sunburst-Xhigh": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-67-gpt-image-2.5-flare": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-67-gpt-image-2.5-sunburst": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-67-gpt-image-2.6-flare-Max": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-67-gpt-image-2.6-sunburst-Max": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-52-gpt-image-2": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-52-gpt-image-2.5-flare": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-52-gpt-image-2.5-sunburst": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-46-gpt-image-2": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-46-gpt-image-2.5-flare": {
+      "ratios": [
+        "1:1",
+        "9:16",
+        "16:9",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-46-gpt-image-2.5-sunburst": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-23-gemini-nano-banana-3": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "21:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-23-gemini-nano-banana-2.1": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 7
+    },
+    "即梦-23-gemini-3-pro-image-preview": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 7
+    },
+    "即梦-23-gemini-3.1-flash-image-preview": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 7
+    },
+    "即梦-65-seedream-5-pro": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K"
+      ],
+      "references": 6
+    },
+    "即梦-65-seedream-5-lite": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "2K",
+        "4K"
+      ],
+      "references": 6
+    },
+    "即梦-65-seedream-5.5": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K"
+      ],
+      "references": 6
+    }
+  },
+  "table_excerpt": "即梦 API 合作线路：26 款图片\n精确型号\t清晰度与基础售价\t比例\t参考上限（图/视频/音频）\t时长（秒）\n即梦-55-gpt-image-2\t1K：0.12积分/张；2K：0.144积分/张；4K：0.216积分/张\t16:9、9:16、1:1、4:3、3:4\t9/0/0\t不适用\n即梦-55-gpt-image-2.5-flare\t1K：0.144积分/张；2K：0.168积分/张；4K：0.216积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-55-gpt-image-2.5-sunburst\t1K：0.168积分/张；2K：0.192积分/张；4K：0.24积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-55-gpt-image-2.6-flare-High\t1K：0.168积分/张；2K：0.192积分/张；4K：0.216积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-55-gpt-image-2.6-sunburst-High\t1K：0.192积分/张；2K：0.216积分/张；4K：0.24积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-66-gpt-image-2.5-flare\t1K：0.168积分/张；2K：0.192积分/张；4K：0.24积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-66-gpt-image-2.5-sunburst\t1K：0.192积分/张；2K：0.216积分/张；4K：0.264积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-66-gpt-image-2.6-flare-Xhigh\t1K：0.192积分/张；2K：0.216积分/张；4K：0.24积分/张\t16:9、9:16、1:1、4:3、3:4\t9/0/0\t不适用\n即梦-66-gpt-image-2.6-sunburst-Xhigh\t1K：0.216积分/张；2K：0.24积分/张；4K：0.264积分/张\t16:9、9:16、1:1、4:3、3:4\t9/0/0\t不适用\n即梦-67-gpt-image-2.5-flare\t1K：0.192积分/张；2K：0.216积分/张；4K：0.264积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-67-gpt-image-2.5-sunburst\t1K：0.216积分/张；2K：0.24积分/张；4K：0.288积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-67-gpt-image-2.6-flare-Max\t1K：0.216积分/张；2K：0.24积分/张；4K：0.264积分/张\t16:9、9:16、1:1、4:3、3:4\t9/0/0\t不适用\n即梦-67-gpt-image-2.6-sunburst-Max\t1K：0.24积分/张；2K：0.264积分/张；4K：0.288积分/张\t16:9、9:16、1:1、4:3、3:4\t9/0/0\t不适用\n即梦-52-gpt-image-2\t1K：0.096积分/张；2K：0.12积分/张；4K：0.192积分/张\t16:9、9:16、1:1、4:3、3:4\t9/0/0\t不适用\n即梦-52-gpt-image-2.5-flare\t1K：0.12积分/张；2K：0.144积分/张；4K：0.192积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-52-gpt-image-2.5-sunburst\t1K：0.144积分/张；2K：0.168积分/张；4K：0.24积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-46-gpt-image-2\t1K：0.072积分/张；2K：0.096积分/张；4K：0.144积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-46-gpt-image-2.5-flare\t1K：0.096积分/张；2K：0.12积分/张；4K：0.168积分/张\t1:1、9:16、16:9、4:3、3:4\t6/0/0\t不适用\n即梦-46-gpt-image-2.5-sunburst\t1K：0.12积分/张；2K：0.144积分/张；4K：0.192积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-23-gemini-nano-banana-3\t1K：0.192积分/张；2K：0.216积分/张；4K：0.264积分/张\t16:9、9:16、1:1、4:3、3:4、21:9\t9/0/0\t不适用\n即梦-23-gemini-nano-banana-2.1\t1K：0.192积分/张；2K：0.216积分/张；4K：0.288积分/张\t16:9、9:16、1:1、4:3、3:4\t7/0/0\t不适用\n即梦-23-gemini-3-pro-image-preview\t1K：0.144积分/张；2K：0.168积分/张；4K：0.264积分/张\t16:9、9:16、1:1、4:3、3:4\t7/0/0\t不适用\n即梦-23-gemini-3.1-flash-image-preview\t1K：0.096积分/张；2K：0.144积分/张；4K：0.24积分/张\t16:9、9:16、1:1、4:3、3:4\t7/0/0\t不适用\n即梦-65-seedream-5-pro\t1K：0.168积分/张；2K：0.216积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-65-seedream-5-lite\t2K：0.144积分/张；4K：0.192积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用\n即梦-65-seedream-5.5\t1K：0.192积分/张；2K：0.216积分/张\t16:9、9:16、1:1、4:3、3:4\t6/0/0\t不适用",
+  "notes": [
+    "新增即梦-23-gemini-nano-banana-3：9图，6比例，1K/2K/4K；精确官方型号对应未确认，不承诺其他官方能力。",
+    "即梦-65-seedream-5.5新增1K，当前1K/2K；不支持4K。",
+    "原25款即梦除Seedream 5.5清晰度外，比例/清晰度/参考上限与上一版一致。",
+    "本次只更新图片模型，不引入文本和视频型号；原有协议目录保持兼容。"
+  ],
+  "hc_quality_correction": {
+    "models": [
+      "s-gpt-image-2.6-flare-HC",
+      "s-gpt-image-2.6-sunburst-HC"
+    ],
+    "source_version": "20261120-suanli-v1",
+    "table_excerpt": "quality / string：可选，auto；auto、low、medium、high；本款不开放xhigh／max",
+    "accepted": [
+      "auto",
+      "low",
+      "medium",
+      "high"
+    ]
+  }
+}

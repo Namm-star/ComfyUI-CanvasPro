@@ -109,6 +109,36 @@ const IMAGE_MODELS = {
       ],
       "references": 6
     },
+    "即梦-66-gpt-image-2.6-flare-Xhigh": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-66-gpt-image-2.6-sunburst-Xhigh": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
     "即梦-67-gpt-image-2.5-flare": {
       "ratios": [
         "16:9",
@@ -138,6 +168,36 @@ const IMAGE_MODELS = {
         "4K"
       ],
       "references": 6
+    },
+    "即梦-67-gpt-image-2.6-flare-Max": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
+    "即梦-67-gpt-image-2.6-sunburst-Max": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
     },
     "即梦-52-gpt-image-2": {
       "ratios": [
@@ -229,6 +289,22 @@ const IMAGE_MODELS = {
       ],
       "references": 6
     },
+    "即梦-23-gemini-nano-banana-3": {
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "21:9"
+      ],
+      "resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "references": 9
+    },
     "即梦-23-gemini-nano-banana-2.1": {
       "ratios": [
         "16:9",
@@ -311,69 +387,10 @@ const IMAGE_MODELS = {
         "3:4"
       ],
       "resolutions": [
+        "1K",
         "2K"
       ],
       "references": 6
-    },
-    "即梦-66-gpt-image-2.6-flare-Xhigh": {
-      "ratios": [
-        "16:9",
-        "9:16",
-        "1:1",
-        "4:3",
-        "3:4"
-      ],
-      "resolutions": [
-        "1K",
-        "2K",
-        "4K"
-      ],
-      "references": 9
-    },
-    "即梦-66-gpt-image-2.6-sunburst-Xhigh": {
-      "ratios": [
-        "16:9",
-        "9:16",
-        "1:1",
-        "4:3",
-        "3:4"
-      ],
-      "resolutions": [
-        "1K",
-        "2K",
-        "4K"
-      ],
-      "references": 9
-    },
-    "即梦-67-gpt-image-2.6-flare-Max": {
-      "ratios": [
-        "16:9",
-        "9:16",
-        "1:1",
-        "4:3",
-        "3:4"
-      ],
-      "resolutions": [
-        "1K",
-        "2K",
-        "4K"
-      ],
-      "references": 9
-    },
-    "即梦-67-gpt-image-2.6-sunburst-Max": {
-      "ratios": [
-        "16:9",
-        "9:16",
-        "1:1",
-        "4:3",
-        "3:4"
-      ],
-      "resolutions": [
-        "1K",
-        "2K",
-        "4K"
-      ],
-      "references": 9
     }
   },
   "banana_ratios": {
@@ -630,7 +647,7 @@ const IMAGE_MODELS = {
         "auto",
         "low",
         "medium",
-        "high；本款不开放xhigh／max"
+        "high"
       ],
       "formats": [
         "png",
@@ -646,7 +663,7 @@ const IMAGE_MODELS = {
         "auto",
         "low",
         "medium",
-        "high；本款不开放xhigh／max"
+        "high"
       ],
       "formats": [
         "png",

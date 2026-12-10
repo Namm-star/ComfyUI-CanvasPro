@@ -37,7 +37,7 @@ async def main():
     prompt = json.loads((plugin / "examples/optimized-api.json").read_text(encoding="utf-8"))
     valid, error, outputs, errors = await execution.validate_prompt("canvaspro-check", prompt, None)
     assert valid, (error, errors)
-    native_values={"model":"即梦-65-seedream-5-lite","prompt":"new model text generation","aspect_ratio":"1:1","image_size":"4K"}
+    native_values={"model":"即梦-23-gemini-nano-banana-3","prompt":"new model text generation","aspect_ratio":"21:9","image_size":"4K"}
     wired_prompt={**prompt,"103":{"class_type":"CanvasProPromptTask","inputs":native_values}}
     wired_prompt['1']={**prompt['1'],"inputs":{**prompt['1']['inputs'],"task_3":["103",0]}}
     valid,error,_,errors=await execution.validate_prompt('canvaspro-check-new',wired_prompt,None)

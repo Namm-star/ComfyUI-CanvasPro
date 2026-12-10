@@ -115,13 +115,25 @@ test("SR FULL expose pixel controls and exact quality choices",()=>{
  change(n,'model','gpt-image-2-SR');assert(!widget(n,'quality').options.values.includes('max'));
 });
 
-test("new KR and W offer pixels or auto, Seedream 5.5 only 2K",()=>{
+test("new KR and W offer pixels or auto, Seedream 5.5 offers 1K and 2K",()=>{
  const n=fixture(); installModelUI(n,()=>{});
  for(const model of ['gpt-image-2.6-flare','gpt-image-2.6-flare-W']){
   change(n,'model',model);assert(shown(n,'size_mode'));assert(!shown(n,'image_size'));assert(!shown(n,'aspect_ratio'));
   assert.deepEqual(widget(n,'size_mode').options.values,['pixels','auto']);change(n,'size_mode','auto');assert(!shown(n,'pixel_size'));
  }
- change(n,'model','即梦-65-seedream-5.5');assert.deepEqual(widget(n,'image_size').options.values,['2K']);
+ change(n,'model','即梦-65-seedream-5.5');assert.deepEqual(widget(n,'image_size').options.values,['1K','2K']);
+});
+
+test('Jimeng Banana 3 keeps wide ratio and nine linked references on restore',()=>{
+ const n=fixture();installModelUI(n,()=>{});
+ change(n,'model','即梦-23-gemini-nano-banana-3');change(n,'reference_count',9);change(n,'aspect_ratio','21:9');
+ assert.equal(n.inputs.length,9);n.inputs[8].link=99;
+ assert(shown(n,'reference_urls'));assert(!shown(n,'quality'));assert(!shown(n,'pixel_size'));
+ restoreModelUI(n,()=>{});assert.equal(widget(n,'aspect_ratio').value,'21:9');assert.equal(n.inputs[8].link,99);
+ change(n,'model','即梦-23-gemini-nano-banana-2.1');assert.equal(widget(n,'model').value,'即梦-23-gemini-nano-banana-3');
+ n.inputs[8].link=null;change(n,'model','即梦-65-seedream-5.5');
+ assert.equal(widget(n,'aspect_ratio').value,'1:1');assert.deepEqual(widget(n,'image_size').options.values,['1K','2K']);
+ change(n,'image_size','1K');restoreModelUI(n,()=>{});assert.equal(widget(n,'image_size').value,'1K');
 });
 
 
@@ -149,4 +161,12 @@ test('native Sunburst fixes pixel mode and hides locked quality and URL inputs',
  const n=fixture();n.widgets.find(w=>w.name==='model').value=model;n.widgets.find(w=>w.name==='size_mode').value='auto';
  syncModelUI(n,()=>{},true);assert.equal(n.widgets.find(w=>w.name==='size_mode').value,'pixels');assert.equal(n.widgets.find(w=>w.name==='quality').hidden,true);
  n.widgets.find(w=>w.name==='reference_urls').value='https://example.com/reference.png';assert.equal(syncModelUI(n,()=>{}),false);
+});
+
+test('HC 2.6 quality choices contain only API enum values',()=>{
+ const n=fixture();installModelUI(n,()=>{});
+ for(const model of ['s-gpt-image-2.6-flare-HC','s-gpt-image-2.6-sunburst-HC']){
+  change(n,'model',model);assert.deepEqual(widget(n,'quality').options.values,['','auto','low','medium','high']);
+  change(n,'quality','high');restoreModelUI(n,()=>{});assert.equal(widget(n,'quality').value,'high');
+ }
 });

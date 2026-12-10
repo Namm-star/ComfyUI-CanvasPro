@@ -749,7 +749,7 @@ class Integration(unittest.TestCase):
 
     def test_sync_all_models_file_edit_resume_and_mixed(self):
         from canvaspro.protocol import SYNC
-        self.assertEqual(len(MODELS),60)
+        self.assertEqual(len(MODELS),61)
         items=[]
         for model in SYNC:
             items.extend(nodes.PromptTask().execute(model,"sync b64",quality="high" if SYNC[model]["qualities"] else "",width=1280,height=720)[0])
@@ -1128,6 +1128,44 @@ print(batch)
         with self.assertRaises(ValueError):build_request('即梦-65-seedream-5-lite','test',size='1:1',image_size='1K')
         with self.assertRaises(ValueError):build_request('即梦-55-gpt-image-2','test',size='21:9',image_size='1K')
         with self.assertRaises(ValueError):build_request('即梦-55-gpt-image-2','test',size='1:1',image_size='1K',files=[b'image'])
+
+    def test_jimeng_banana3_wide_edit_nine_images_query_and_restore(self):
+        model='即梦-23-gemini-nano-banana-3'
+        refs={f'image_{i}':torch.full((1,4,4,3),i/10) for i in range(1,10)}
+        urls=[f'https://i.ibb.co/fake/{i}.png' for i in range(1,10)]
+        with patch.object(nodes,'runtime',return_value=(self.store,self.client)),patch.object(nodes,'interrupt'),patch.object(nodes,'progress',return_value=lambda n,t:None),patch('canvaspro.batch.upload',side_effect=urls) as upload:
+            handle=nodes.AsyncSubmit().execute(model,'wide edit',reference_count=9,seed=123,aspect_ratio='21:9',image_size='4K',**refs)['result'][0]
+            path,body=self.service.posts[0]
+            self.assertEqual(path,'/aistars/v1/images/edits')
+            self.assertEqual(body,dict(model=model,prompt='wide edit',aspect_ratio='21:9',resolution='4K',n=1,images=urls))
+            self.assertEqual(upload.call_count,9)
+            with patch('canvaspro.client.requests.post',side_effect=AssertionError('query/restore must not submit')):
+                queried=nodes.AsyncQuery().execute(tasks_json=handle)['result']
+                restored=nodes.RecoverResults().execute(handle,wait_seconds=0)['result']
+                self.assertTrue(torch.is_tensor(queried[0][0]));self.assertTrue(torch.equal(queried[0][0],restored[0][0]))
+            self.assertEqual(len(self.service.posts),1)
+            with self.assertRaises(ValueError):nodes.PromptTask().execute(model,'ten refs',reference_count=10)
+            with self.assertRaises(ValueError):nodes.PromptTask().execute(model,'unsupported ratio',aspect_ratio='1:8')
+
+    def test_seedream_55_new_1k_generate_edit_rejects_4k_before_submission(self):
+        model='即梦-65-seedream-5.5'
+        with patch.object(nodes,'runtime',return_value=(self.store,self.client)),patch.object(nodes,'interrupt'),patch.object(nodes,'progress',return_value=lambda n,t:None):
+            for seed,refs in enumerate(({},dict(reference_urls='https://example.com/reference.png'))):
+                nodes.AsyncSubmit().execute(model,'new 1K',seed=seed,aspect_ratio='9:16',image_size='1K',**refs)
+                path,body=self.service.posts[-1]
+                self.assertEqual(path,'/aistars/v1/images/'+('edits' if refs else 'generations'))
+                self.assertEqual(body['resolution'],'1K');self.assertEqual(body['aspect_ratio'],'9:16')
+            with self.assertRaises(ValueError):nodes.AsyncSubmit().execute(model,'invalid 4K',seed=99,image_size='4K')
+        self.assertEqual(len(self.service.posts),2)
+
+    def test_hc26_high_is_a_quality_value_not_document_prose(self):
+        for model in ('s-gpt-image-2.6-flare-HC','s-gpt-image-2.6-sunburst-HC'):
+            path,body,_=build_request(model,'high quality',size='1024x1024',quality='high')
+            self.assertEqual(path,'/hc-gpt/v1/images/generations');self.assertEqual(body['quality'],'high')
+            for value in ('high；本款不开放xhigh／max','xhigh','max'):
+                with self.assertRaises(ValueError):build_request(model,'invalid quality',quality=value)
+        capabilities=json.loads((ROOT/'capabilities.json').read_text(encoding='utf-8'))['images']
+        self.assertEqual(capabilities['count'],len(MODELS));self.assertEqual({m['model'] for m in capabilities['models']},set(MODELS))
 
     def test_aistars_rejects_mismatched_ids_and_unsafe_artifacts(self):
         from canvaspro.client import ClientError

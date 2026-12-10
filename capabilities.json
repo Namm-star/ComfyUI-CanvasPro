@@ -1487,6 +1487,7 @@
         "kind": "image",
         "profile": "aistars-image",
         "resolutions": [
+          "1K",
           "2K"
         ],
         "ratios": [
@@ -1502,13 +1503,576 @@
           "videos": 0
         },
         "n": 1
+      },
+      {
+        "model": "即梦-66-gpt-image-2.6-flare-Xhigh",
+        "kind": "image",
+        "profile": "aistars-image",
+        "n": 1,
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4"
+        ],
+        "media": {
+          "images": 9,
+          "audios": 0,
+          "videos": 0
+        }
+      },
+      {
+        "model": "即梦-66-gpt-image-2.6-sunburst-Xhigh",
+        "kind": "image",
+        "profile": "aistars-image",
+        "n": 1,
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4"
+        ],
+        "media": {
+          "images": 9,
+          "audios": 0,
+          "videos": 0
+        }
+      },
+      {
+        "model": "即梦-67-gpt-image-2.6-flare-Max",
+        "kind": "image",
+        "profile": "aistars-image",
+        "n": 1,
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4"
+        ],
+        "media": {
+          "images": 9,
+          "audios": 0,
+          "videos": 0
+        }
+      },
+      {
+        "model": "即梦-67-gpt-image-2.6-sunburst-Max",
+        "kind": "image",
+        "profile": "aistars-image",
+        "n": 1,
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4"
+        ],
+        "media": {
+          "images": 9,
+          "audios": 0,
+          "videos": 0
+        }
+      },
+      {
+        "model": "即梦-23-gemini-nano-banana-3",
+        "kind": "image",
+        "profile": "aistars-image",
+        "n": 1,
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "media": {
+          "images": 9,
+          "audios": 0,
+          "videos": 0
+        }
+      },
+      {
+        "model": "s-gpt-image-2.6-flare-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-gpt/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-gpt/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-gpt/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg",
+            "gif"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "s-gpt-image-2.6-sunburst-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-gpt/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-gpt/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-gpt/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg",
+            "gif"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "gpt-image-2-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "gpt-image-2.5-flare-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "gpt-image-2.5-sunburst-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "gpt-image-2.6-flare-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg",
+            "gif"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "gpt-image-2.6-sunburst-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg",
+            "gif"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "svip-gpt-image-2-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "svip-gpt-image-2.5-flare-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "svip-gpt-image-2.5-sunburst-HC",
+        "kind": "image",
+        "profile": "hc-native-image",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/hc-token/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/hc-token/v1/images/edits",
+            "method": "POST"
+          },
+          "image-query": {
+            "path": "/hc-token/v1/images/tasks/{task_id}",
+            "method": "GET"
+          }
+        },
+        "parameters": {
+          "qualities": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "formats": [
+            "png",
+            "webp",
+            "jpeg"
+          ],
+          "references": 15,
+          "size": "positive WIDTHxHEIGHT;pixels<8294400",
+          "background": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "contract_date": "2026-11-20"
+      },
+      {
+        "model": "gpt-image-2.5-sunburst(原生高质量支持真4K)",
+        "kind": "image",
+        "profile": "gpt-image-sync",
+        "n": 1,
+        "endpoints": {
+          "image-generation": {
+            "path": "/v1/images/generations",
+            "method": "POST"
+          },
+          "image-edit": {
+            "path": "/v1/images/edits",
+            "method": "POST"
+          }
+        },
+        "parameters": {
+          "sync": true,
+          "qualities": [],
+          "references": 16,
+          "size": "WIDTHxHEIGHT;16px step;edge<=3840;pixels655360..8294400;ratio1:3..3:1",
+          "editing": "multipart image/image[];no URL"
+        },
+        "contract_date": "2026-11-25"
       }
     ],
     "implemented": true,
-    "checked_date": "2026-11-14",
-    "source": "docs/IMAGE-CONTRACTS-20261114.json",
-    "verified_date": "2026-11-14",
-    "count": 45
+    "checked_date": "2026-12-10",
+    "source": "image_models.json; per-update contract evidence in docs/",
+    "verified_date": "2026-12-10",
+    "count": 61,
+    "document_version": "20261210-aistars-phase3-v1"
   },
   "public_model_count": 319,
   "hc_video": {

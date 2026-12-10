@@ -1,0 +1,41 @@
+{
+  "1": {
+    "class_type": "CanvasProImageGenerate",
+    "inputs": {
+      "model": "即梦-23-gemini-nano-banana-3",
+      "prompt": "宽幅电影海报：清晨山谷中的玻璃温室，柔和阳光与薄雾，画面通透，细节清晰。",
+      "aspect_ratio": "21:9",
+      "image_size": "2K",
+      "seed": 123,
+      "count": 1
+    }
+  },
+  "2": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "filename_prefix": "CanvasPro-Nano-Banana-3"
+    }
+  },
+  "3": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        2
+      ]
+    }
+  }
+}

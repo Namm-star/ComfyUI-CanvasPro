@@ -114,3 +114,16 @@ HC原3款、HC扩展2款、Token/SVIP8款的查询可返回progress整数0–100
 本型号使用/v1/images/generations和/v1/images/edits同步返回图片Base64，不是无括号KR Sunburst，不提供上游任务号和异步百分比。固定质量，不发送quality、output_format、mask或其他未开放字段。编辑支持1–16张本地PNG/JPEG/WebP，按原顺序上传image/image[]；不支持URL或Base64字符串编辑。使用像素宽高，16倍数、长边≤3840、比例≤3、总像素655360–8294400；4K示例3840x2160或2160x3840，不能4096x4096。
 UI隐藏质量、比例和URL参数，固定像素模式，修复切换自auto模式时的残留值。新增双语示例Sunburst原生高质量-Native-High-Quality.json与sunburst-native-api.json，日志已连接。count保持独立请求数，每次n=1；请使用简洁生图/批量执行，异步提交不列出本型号。
 “原生真4K”是上游线路标称，非对内部生成/超分算法的独立证明。同步超时或断线可能已受理，不自动重发；先核对本人使用日志及结果备份收据。备份收据不代表上游异步任务，插件不伪造轮询。本轮不硬编码售价，不进行付费验证。
+
+
+## 2026-12-10 图片模型更新（0.16.3）
+
+依据[本站最新文档](https://api.canvasproai.com/docs)，版本20261210-aistars-phase3-v1；参数与来源记录见docs/IMAGE-CONTRACTS-20261210.json。
+
+- 新增 **即梦-23-gemini-nano-banana-3**：最多9张参考图，比例16:9、9:16、1:1、4:3、3:4、21:9，支持1K/2K/4K。采用即梦异步接口，不套用T香蕉的Gemini请求格式；精确官方型号对应未确认，按本站公布能力调用。
+- **即梦-65-seedream-5.5**新增1K，当前仅1K/2K，不支持4K。节点随模型更新清晰度选项，后台也会在提交前校验。
+- 新增双语示例 `即梦香蕉3宽幅生图-Jimeng-Nano-Banana-3.json` 与API格式 `jimeng-nano-banana-3-api.json`，已连接保存图片及report/tasks_json，旁边注释包括Key申请地址。参考图可选，不连接时直接文生图。
+
+两款均使用/aistars/v1/images/generations或edits，编辑字段images，查询原任务号/aistars/v1/tasks/{id}。本地参考图继续临时上传ImgBB并设置3小时删除；不发送quality、像素宽高或上游seed。原25款即梦其余比例、清晰度、参考上限核对一致，原有模型协议保持兼容。没有自动重提生成或变更历史队列；本轮验证使用模拟服务，不执行付费生成。
+
+同时修正两款s-gpt-image-2.6-*-HC的质量选项：high按标准值发送，不再包含文档中的说明文字；仍不开放xhigh/max。补齐能力索引中此前遗漏的既有型号，与插件61款模型目录一致。
