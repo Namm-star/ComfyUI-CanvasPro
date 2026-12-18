@@ -171,7 +171,7 @@ def query_batch(store, client, batch, wait_seconds, poll_interval, concurrency, 
                 urls = []
                 if status == "succeeded":
                     data = body.get("data")
-                    if not isinstance(data, list) or len(data) != 1 or any(not isinstance(x, dict) or not isinstance(x.get("url"), str) or not x["url"] for x in data):
+                    if not isinstance(data, list) or not data or (task['model'] != 'T香蕉3' and len(data) != 1) or any(not isinstance(x, dict) or not isinstance(x.get("url"), str) or not x["url"] for x in data):
                         raise ClientError("query_success_missing_image_url")
                     urls = [x["url"] for x in data]
                     if any(client.key in u for u in urls):

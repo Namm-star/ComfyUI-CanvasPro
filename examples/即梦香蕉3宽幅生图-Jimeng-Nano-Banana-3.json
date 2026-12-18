@@ -221,7 +221,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "2026-12-10 图片模型更新 / Image Model Update\n\n即梦-23-gemini-nano-banana-3：支持文生图与参考图编辑，最多9张参考图。\n比例：16:9、9:16、1:1、4:3、3:4、21:9；清晰度：1K、2K、4K。\n本例直接文生图；编辑时连接自己的图片，图片端口自动增加，或在高级设置填写公网 reference_urls。不要同时使用两种输入。\n本地图片自动临时上传ImgBB，设置3小时删除；原有T香蕉系列仍使用自己的协议和比例规则。\n精确官方型号对应未确认，本节点只按本站公布能力调用。\n\n即梦-65-seedream-5.5：新增1K，现在支持1K/2K，不支持4K。切换型号后可选比例与清晰度自动调整。\n\nAPI Key申请：https://api.canvasproai.com/ 。在节点填写自己的Key，分享前清除。\nreport与tasks_json已连接，失败或下载异常时查看日志；有任务号后只查询或恢复原任务，不重复生成。\ncount为独立请求数，每个请求1张；固定seed和相同输入恢复旧任务，换seed发起新任务。"
+        "2026-12-10 图片模型更新 / Image Model Update\n\n即梦-23-gemini-nano-banana-3：支持文生图与参考图编辑，最多9张参考图。\n比例：16:9、9:16、1:1、4:3、3:4、21:9；清晰度：1K、2K、4K。\n本例直接文生图；编辑时连接自己的图片，图片端口自动增加，或在高级设置填写公网 reference_urls。不要同时使用两种输入。\n本地图片自动临时上传ImgBB，设置3小时删除；原有T香蕉系列仍使用自己的协议和比例规则。\n精确官方型号对应未确认，本节点只按本站公布能力调用。\n\n即梦-65-seedream-5.5：新增1K，现在支持1K/2K，不支持4K。切换型号后可选比例与清晰度自动调整。\n\nAPI Key申请：https://api.canvasproai.com/ 。在节点填写自己的Key，分享前清除。\nreport与tasks_json已连接，失败或下载异常时查看日志；有任务号后只查询或恢复原任务，不重复生成。\ncount为独立请求数，每个请求1张；固定seed和相同输入恢复旧任务，换seed发起新任务。\n2026-12-18：即梦香蕉3新增8K请求档，实际像素以返回文件为准，不代表已验证透明或分层。"
       ],
       "title": "最新图片模型说明 / Latest Image Model Guide"
     }
@@ -255,7 +255,7 @@
   "groups": [],
   "config": {},
   "extra": {
-    "canvaspro_version": "0.16.3",
+    "canvaspro_version": "0.16.4",
     "ds": {
       "scale": 0.8,
       "offset": [

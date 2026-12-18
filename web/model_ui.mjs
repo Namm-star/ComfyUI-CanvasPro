@@ -37,7 +37,7 @@ export function syncModelUI(node, notify = () => {}, restoring = false) {
         for (const name of parameters) policy.visible.add(name);
         policy.qualities = ["", "auto", "low", "medium", "high", "xhigh", "max"];
         policy.ratios = [...new Set(Object.values(IMAGE_MODELS.banana_ratios).flat())];
-        policy.resolutions = ["1K","2K","4K"];
+        policy.resolutions = ["1K","2K","4K","8K"];
     }
     // New task nodes use numeric dimensions. Hide the compatibility field at
     // the base policy level, so later model/UI refreshes cannot reveal it.

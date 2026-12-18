@@ -1,0 +1,24 @@
+{
+  "source": "https://api.canvasproai.com/docs",
+  "document_version": "20261218-aistars-phase3-v1",
+  "sha256": "2d3bece7e973fcba3f63d1a1bf6008514e5e513d3d0e65b19a4b2ea4c55869d6",
+  "banana3_excerpt": "KR合作线路：T香蕉3\n\nT香蕉3：图片生成、参考图编辑与提示词分层\n\n通过合作线路提供，并非Google官方直连。支持文生图及最多14张参考图的编辑。可在提示词中要求透明背景或拆为多个同画布图层；结果数量由模型实际返回决定，不保证每次严格满足指定层数。不使用n表示图层数量。\n\n售价：0.192积分／次，default分组，1K／2K／4K同价。 一次提交返回多个图层仍只按一次请求计费；查询、下载不重复提交生成。计费最终按本站原生整数quota及钱包舍入执行，最新价格以模型广场为准。\n\n本型号以本节完整参数和示例为准，不套用其他香蕉型号的内嵌表。当前开放Gemini格式的异步图片接口；不开放Chat／Interactions入口、8K、视频／音频输入、搜索、遮罩、思考档、response_format或强制PNG等专用参数。需要这些参数时不能直接把官方原生请求复制到本接口。\n\n操作\t方法与本站路径\n文生／参考图／提示词分层\tPOST /kr/gemini/v1/images/generations\n查询原任务\tGET /kr/gemini/v1/images/tasks/{task_id}\n枚举全部受保护制品\tGET /v1/tasks/{task_id}/artifacts\n逐个下载\t制品列表中每项的本站content_url，继续使用同一本站Key\n\n鉴权均为Authorization: Bearer YOUR_API_KEY；POST使用Content-Type: application/json。提交只返回任务号，不代表生成完成。已受理后仅轮询原任务，不能因超时、客户端关闭或下载失败重新提交。\n\n本型号完整参数\n字段／类型\t必填／默认\t本站合法值及限制\nmodel string\t必填\t精确T香蕉3\ncontents object[]\t必填\t恰好1项；该项role=\"user\"，parts为1–32项\ncontents[0].parts[].text string\t至少1段\t去除首尾空白后非空，每段最多8000个JavaScript字符串字符；一个part只含text或inlineData之一\ncontents[0].parts[].inlineData object\t编辑／分层原图时提供\t全请求最多14张；文生图可不提供。字段仅mimeType和data\ninlineData.mimeType string\t有图时必填\timage/png、image/jpeg、image/webp\ninlineData.data string\t有图时必填\t原始Base64，不带data:image/...;base64,前缀；每图编码长度≤16777216字符（约12MiB解码数据），总编码长度≤67108864字符；不是URL或multipart文件\ngenerationConfig object\t可选／不传时由上游决定\t本站仅接收responseModalities和imageConfig；建议明确传规格\nresponseModalities string[]\t可选／本站规范化为[\"TEXT\",\"IMAGE\"]\t如传入，必须精确为该数组及顺序\nimageConfig object\t可选\t仅aspectRatio和imageSize\nimageConfig.aspectRatio string\t可选／上游决定\t1:1、2:3、3:2、3:4、4:3、4:5、5:4、9:16、16:9、21:9、1:4、4:1、1:8、8:1\nimageConfig.imageSize string\t可选／上游决定\t1K、2K、4K，注意大小写；不是size=\"1024x1024\"\n\n单次HTTP请求另受服务端128MiB总请求体限制，Base64和JSON也计入体积；更低的上述每图／总编码限制优先。模型可能拒绝不符合素材要求的内容，数量上限不代表每种复杂组合都能稳定生成。接口不接收images、image_url、n、quality、background、视频或音频字段。\n\n三种请求：只改变parts，不更换接口\n\n文生图最小请求（示例明确选择1K／1:1，不代表缺省值）：\n\n{\"model\":\"T香蕉3\",\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"一只站在白色背景上的红色陶瓷杯，简洁产品插画。\"}]}],\"generationConfig\":{\"responseModalities\":[\"TEXT\",\"IMAGE\"],\"imageConfig\":{\"aspectRatio\":\"1:1\",\"imageSize\":\"1K\"}}}\n\n\n参考图编辑：将下面Base64占位符替换为本地图像编码；多图时按顺序再追加独立inlineData part，最多14张。\n\n{\"model\":\"T香蕉3\",\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"保持参考图构图，将杯子改为蓝色。\"},{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"REPLACE_WITH_RAW_BASE64\"}}]}],\"generationConfig\":{\"responseModalities\":[\"TEXT\",\"IMAGE\"],\"imageConfig\":{\"aspectRatio\":\"1:1\",\"imageSize\":\"1K\"}}}\n\n\n分层提示词可替换为：\n\n将参考图拆为3个独立图像文件：干净背景层、杯子层、叶子层。所有图层保持相同画布大小、原位置及比例，两个前景层使用真正alpha透明PNG。返回每个独立文件，不要拼图、不要画棋盘格，不要把所有层合并成一张预览。\n\n必须接收全部制品。 图片查询的data[]可能有多项；不要只读取data[0]或单个便捷URL。单层可能为JPEG，透明前景通常为PNG；不能强制给每个文件改.png后缀，也不能先转JPEG而丢失alpha。本接口不返回PSD工程或图层名称／偏移元数据，按实际图片内容和尺寸处理；需要同坐标图层时在提示词中明确要求。\n\n",
+  "jimeng_banana3": {
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9"
+    ],
+    "resolutions": [
+      "1K",
+      "2K",
+      "4K",
+      "8K"
+    ],
+    "references": 9
+  },
+  "note": "即梦8K为请求规格，实际像素、透明及分层能力未验证；T香蕉3仅1K/2K/4K。"
+}

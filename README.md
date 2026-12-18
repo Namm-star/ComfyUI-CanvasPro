@@ -1,4 +1,4 @@
-# ComfyUI CanvasPro 0.16.3
+# ComfyUI CanvasPro 0.16.4
 
 推荐使用新增的 **简洁生图 → 保存图像** 模式：一个节点完成文生图、多图编辑及1–8张并发出图，继续使用CanvasPro API。原批量模式及结果恢复节点保持兼容。
 
@@ -287,3 +287,7 @@ UI隐藏质量、比例和URL参数，固定像素模式，修复切换自auto�
 两款均使用/aistars/v1/images/generations或edits，编辑字段images，查询原任务号/aistars/v1/tasks/{id}。本地参考图继续临时上传ImgBB并设置3小时删除；不发送quality、像素宽高或上游seed。原25款即梦其余比例、清晰度、参考上限核对一致，原有模型协议保持兼容。没有自动重提生成或变更历史队列；本轮验证使用模拟服务，不执行付费生成。
 
 同时修正两款s-gpt-image-2.6-*-HC的质量选项：high按标准值发送，不再包含文档中的说明文字；仍不开放xhigh/max。补齐能力索引中此前遗漏的既有型号，与插件61款模型目录一致。
+
+
+## 图片模型更新 0.16.4
+依据[最新文档](https://api.canvasproai.com/docs)，版本20261218-aistars-phase3-v1。新增T香蕉3：KR Gemini异步协议，14图、14比例、1K/2K/4K；提示词可要求透明/分层，接收全部data[]图片并保留Alpha，图层数以实际返回为准。多图结果完整缓存，恢复不漏层；部分下载失败不保存残缺缓存。即梦香蕉3新增8K请求档（9图、6比例），实际像素和分层能力未验证，不套用到T香蕉3或其他型号。新增双语示例T香蕉3透明分层-T-Banana-3-Layers.json，保存与report/tasks_json已连线。Key申请：https://api.canvasproai.com/ 。

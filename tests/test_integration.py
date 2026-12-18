@@ -749,7 +749,7 @@ class Integration(unittest.TestCase):
 
     def test_sync_all_models_file_edit_resume_and_mixed(self):
         from canvaspro.protocol import SYNC
-        self.assertEqual(len(MODELS),61)
+        self.assertEqual(len(MODELS),62)
         items=[]
         for model in SYNC:
             items.extend(nodes.PromptTask().execute(model,"sync b64",quality="high" if SYNC[model]["qualities"] else "",width=1280,height=720)[0])
@@ -1166,6 +1166,38 @@ print(batch)
                 with self.assertRaises(ValueError):build_request(model,'invalid quality',quality=value)
         capabilities=json.loads((ROOT/'capabilities.json').read_text(encoding='utf-8'))['images']
         self.assertEqual(capabilities['count'],len(MODELS));self.assertEqual({m['model'] for m in capabilities['models']},set(MODELS))
+
+    def test_banana3_layers_complete_cache_alpha_and_download_retry(self):
+        from canvaspro.client import ClientError
+        batch,_=self.store.create('layers','layers',self.client.base,'T香蕉3',1)
+        self.store.update(batch,0,status='processing',task_id='layers-id')
+        body={'task_id':'layers-id','status':'succeeded','data':[{'url':'https://example.com/a.png'},{'url':'https://example.com/b.jpg'}]}
+        with patch.object(self.client,'query',return_value=body):query_batch(self.store,self.client,batch,0,2,1)
+        blobs=[]
+        for mode in ['RGBA','RGB']:
+            b=io.BytesIO();Image.new(mode,(8,8),(1,2,3,0) if mode=='RGBA' else (1,2,3)).save(b,format='PNG' if mode=='RGBA' else 'JPEG');blobs.append(b.getvalue())
+        with patch.object(nodes,'runtime',return_value=(self.store,self.client)),patch.object(nodes,'interrupt'),patch.object(nodes,'progress',return_value=lambda n,t:None):
+            with patch.object(self.client,'download',side_effect=[blobs[0],ClientError('download_error')]):
+                failed=nodes.Fetch().execute(self.store.handle(batch),1,30)['result']
+                self.assertIn('download_failed',failed[1]);self.assertIsNone(self.store.read(batch)[1][0]['image'])
+            with patch.object(self.client,'download',side_effect=blobs) as download:
+                images=nodes.Fetch().execute(self.store.handle(batch),1,30)['result'][0];self.assertEqual(download.call_count,2)
+            with patch.object(self.client,'download',side_effect=AssertionError('cached layers must not download')):
+                restored=nodes.Fetch().execute(self.store.handle(batch),1,30)['result'][0]
+            self.assertEqual(len(images),2);self.assertEqual(len(restored),2)
+            self.assertEqual(images[0].shape[-1],4);self.assertEqual(float(images[0][...,3].sum()),0)
+            self.assertTrue(all(torch.equal(a,b) for a,b in zip(images,restored)))
+
+    def test_banana3_and_jimeng_8k_have_distinct_contracts(self):
+        from canvaspro.protocol import reference_limit,ratios
+        self.assertEqual(reference_limit('T香蕉3'),14);self.assertEqual(len(ratios('T香蕉3')),14)
+        path,body,_=build_request('T香蕉3','layers',size='1:8',image_size='4K',files=[b'image']*14)
+        self.assertEqual(path,'/kr/gemini/v1/images/generations');self.assertEqual(len(body['contents'][0]['parts']),15)
+        with self.assertRaises(ValueError):build_request('T香蕉3','invalid',image_size='8K')
+        with self.assertRaises(ValueError):build_request('T香蕉3','invalid',files=[b'image']*15)
+        path,body,_=build_request('即梦-23-gemini-nano-banana-3','wide',size='21:9',image_size='8K')
+        self.assertEqual(body['resolution'],'8K');self.assertEqual(path,'/aistars/v1/images/generations')
+        with self.assertRaises(ValueError):build_request('即梦-23-gemini-nano-banana-2.1','invalid',size='1:1',image_size='8K')
 
     def test_aistars_rejects_mismatched_ids_and_unsafe_artifacts(self):
         from canvaspro.client import ClientError

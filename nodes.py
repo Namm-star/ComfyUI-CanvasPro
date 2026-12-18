@@ -69,7 +69,7 @@ class Submit:
             "prompts": ("STRING", {"multiline": True, "default": "一只蓝色小鸟\n一只橙色小猫", "tooltip": "One prompt per nonempty line; or a JSON string array for multiline prompts."}),
             "size": ("STRING", {"default": "", "tooltip": "KR/HC: pixel dimensions; Banana: 1:1/3:4/4:3/9:16/16:9. Blank omits field."}),
             "quality": (["", "auto", "low", "medium", "high", "xhigh", "max"],),
-            "image_size": (["", "1K", "2K", "4K"],),
+            "image_size": (["", "1K", "2K", "4K", "8K"],),
             "reference_mode": (["shared", "paired"],),
             "concurrency": ("INT", {"default": 3, "min": 1, "max": 8}),
             "request_timeout": ("INT", {"default": 30, "min": 1, "max": 120})},
@@ -102,7 +102,7 @@ class ModelSubmit(Submit):
             "pixel_size": ("STRING", {"default": "1024x1024"}),
             "aspect_ratio": (list(dict.fromkeys(r for rs in IMAGE_MODELS["banana_ratios"].values() for r in rs)),),
             "quality": (["", "auto", "low", "medium", "high", "xhigh", "max"],),
-            "image_size": (["1K", "2K", "4K"],),
+            "image_size": (["1K", "2K", "4K", "8K"],),
             "reference_urls": ("STRING", {"multiline": True, "default": ""})}
         optional.update({f"image_{i}": ("IMAGE",) for i in range(1, 17)})
         return {"required": required, "optional": optional}
@@ -324,20 +324,32 @@ class Fetch:
                 return
             tensors = []
             try:
+                import zipfile
                 if task.get("image") is not None:
                     blobs = [task["image"]]
+                    if task['model']=='T香蕉3' and zipfile.is_zipfile(io.BytesIO(task['image'])):
+                        with zipfile.ZipFile(io.BytesIO(task['image'])) as archive:
+                            blobs=[archive.read(str(i)) for i in range(len(archive.namelist()))]
                 else:
                     if not task["urls"]:raise ClientError("cache_unavailable_no_resource_url_use_saved_output")
                     blobs = (client.download(url, authorize=not task["model"].endswith("-W")) for url in task["urls"])
+                downloaded=[]
                 for blob in blobs:
                     if cancel.is_set():
                         raise ClientError("download_cancelled")
                     with Image.open(io.BytesIO(blob)) as im:
                         im = ImageOps.exif_transpose(im).convert("RGBA" if "A" in im.getbands() or "transparency" in im.info else "RGB")
                         tensor = torch.from_numpy(np.array(im).astype(np.float32) / 255.0).unsqueeze(0)
-                    if task.get("image") is None:
-                        store.update(batch,index,image=blob)
+                    downloaded.append(blob)
                     tensors.append(tensor)
+                if task.get('image') is None:
+                    cached=downloaded[0]
+                    if len(downloaded)>1:
+                        buffer=io.BytesIO()
+                        with zipfile.ZipFile(buffer,'w',zipfile.ZIP_STORED) as archive:
+                            for i,blob in enumerate(downloaded):archive.writestr(str(i),blob)
+                        cached=buffer.getvalue()
+                    store.update(batch,index,image=cached)
                 results[index] = tensors
                 details[index] = {"index": index, "status": "downloaded", "sizes": [[t.shape[2], t.shape[1]] for t in tensors]}
             except ClientError as error:

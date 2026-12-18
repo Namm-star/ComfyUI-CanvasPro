@@ -163,6 +163,15 @@ test('native Sunburst fixes pixel mode and hides locked quality and URL inputs',
  n.widgets.find(w=>w.name==='reference_urls').value='https://example.com/reference.png';assert.equal(syncModelUI(n,()=>{}),false);
 });
 
+test('Banana 3 and Jimeng Banana 3 expose distinct resolution and reference limits',()=>{
+ const n=fixture();installModelUI(n,()=>{});change(n,'model','T香蕉3');change(n,'reference_count',14);
+ assert.equal(n.inputs.length,14);assert(widget(n,'aspect_ratio').options.values.includes('1:8'));assert(!shown(n,'reference_urls'));
+ assert.deepEqual(widget(n,'image_size').options.values,['1K','2K','4K']);
+ change(n,'model','即梦-23-gemini-nano-banana-3');assert.equal(n.inputs.length,9);assert(shown(n,'reference_urls'));
+ assert.deepEqual(widget(n,'image_size').options.values,['1K','2K','4K','8K']);change(n,'image_size','8K');
+ change(n,'model','T香蕉3');assert.equal(widget(n,'image_size').value,'1K');
+});
+
 test('HC 2.6 quality choices contain only API enum values',()=>{
  const n=fixture();installModelUI(n,()=>{});
  for(const model of ['s-gpt-image-2.6-flare-HC','s-gpt-image-2.6-sunburst-HC']){

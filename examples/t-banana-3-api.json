@@ -1,0 +1,41 @@
+{
+  "1": {
+    "class_type": "CanvasProImageGenerate",
+    "inputs": {
+      "model": "T香蕉3",
+      "prompt": "将画面拆为3个独立同画布图像文件：干净背景层、红色陶瓷杯层、绿色叶子层。保持各元素原位置，前景使用真正alpha透明背景，不画棋盘格，不拼成一张预览。",
+      "aspect_ratio": "1:1",
+      "image_size": "2K",
+      "seed": 123,
+      "count": 1
+    }
+  },
+  "2": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "filename_prefix": "CanvasPro-Nano-Banana-3"
+    }
+  },
+  "3": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        2
+      ]
+    }
+  }
+}

@@ -1604,7 +1604,8 @@
         "resolutions": [
           "1K",
           "2K",
-          "4K"
+          "4K",
+          "8K"
         ],
         "ratios": [
           "16:9",
@@ -2065,14 +2066,42 @@
           "editing": "multipart image/image[];no URL"
         },
         "contract_date": "2026-11-25"
+      },
+      {
+        "model": "T香蕉3",
+        "kind": "image",
+        "profile": "kr-gemini",
+        "references": 14,
+        "ratios": [
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "1:4",
+          "4:1",
+          "1:8",
+          "8:1"
+        ],
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "multiple_artifacts": true
       }
     ],
     "implemented": true,
-    "checked_date": "2026-12-10",
+    "checked_date": "2026-12-18",
     "source": "image_models.json; per-update contract evidence in docs/",
-    "verified_date": "2026-12-10",
-    "count": 61,
-    "document_version": "20261210-aistars-phase3-v1"
+    "verified_date": "2026-12-18",
+    "count": 62,
+    "document_version": "20261218-aistars-phase3-v1"
   },
   "public_model_count": 319,
   "hc_video": {

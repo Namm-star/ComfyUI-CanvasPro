@@ -1,4 +1,4 @@
-"""CanvasPro native image contracts updated 2026-12-10; see docs evidence."""
+"""CanvasPro native image contracts updated 2026-12-18; see docs evidence."""
 import base64
 import re
 import json
@@ -10,7 +10,7 @@ AISTARS = IMAGE_MODELS["aistars"]
 SYNC = IMAGE_MODELS["sync"]
 KR25 = IMAGE_MODELS["kr25"]
 HC_NATIVE = IMAGE_MODELS["hc_native"]
-MODELS = ("gpt-image-2", "T香蕉2", "T香蕉2.1", "T香蕉pro", "s-gpt-image-2", "s-gpt-image-2.5-flare", "s-gpt-image-2.5-sunburst", *AISTARS, *SYNC, *KR25, *HC_NATIVE)
+MODELS = ("gpt-image-2", "T香蕉2", "T香蕉2.1", "T香蕉pro", "s-gpt-image-2", "s-gpt-image-2.5-flare", "s-gpt-image-2.5-sunburst", "T香蕉3", *AISTARS, *SYNC, *KR25, *HC_NATIVE)
 RATIOS = ("1:1", "3:4", "4:3", "9:16", "16:9")
 
 def ratios(model):
